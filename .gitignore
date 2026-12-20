@@ -1,0 +1,17 @@
+# Compiled binaries
+search_1093
+search_1093_v2
+search_1093_v3
+audit_independent
+
+# Scratch / reproduction outputs
+repro_*.csv
+repro_*.log
+cv_*.csv
+cv_*.log
+audit_A_*.csv
+__pycache__/
+*.pyc
+
+# Local submission draft
+SUBMISSION_DRAFT.md

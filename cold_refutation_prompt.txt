@@ -1,0 +1,54 @@
+You are an adversarial mathematical referee. Try to REFUTE the claims below. Do not praise them; look for subtle bugs, missing hypotheses, unjustified independence assumptions, or counterexamples.
+
+PROBLEM: Erdős Problem #1093 (exact FormalConjectures statement)
+- For n, k in N with 2*k <= n, define:
+    * "good": for every prime p, p | C(n, k) => p > k.
+    * "deficiency": d(n, k) = #{0 <= i < k : n - i is k-smooth}.
+- Part (i) [open]: Are there infinitely many good C(n, k) with d(n, k) = 1?
+- Part (ii) [open]: Are there only finitely many good C(n, k) with d(n, k) > 1?
+
+CLAIM 1 (Elementary Reduction — try to break it):
+For any good C(n, k) with 2*k <= n and any k-smooth m = n - r (0 <= r < k), let L_k = lcm(1, ..., k).
+(A) Every prime p <= k satisfies v_p(m) <= floor(log_p k), hence m | L_k.
+    Proof sketch: if e = v_p(m) > floor(log_p k) (so p^e > k), then for all j != r in [0, k-1],
+    0 < |r - j| < k < p^e so v_p(m + r - j) = v_p(r - j). Thus v_p(C(n, k)) = e - v_p(k * C(k-1, r)).
+    By Legendre's formula, v_p(k!) - v_p(r!) - v_p((k-1-r)!) <= floor(log_p k) < e, contradicting p !| C(n, k).
+(B+) Fix k, r in [0, k-1], prime p <= k, and e = v_p(m) >= 1, with M_r = max(r, k-1-r).
+    - If p^e > M_r, then e + sum_{j!=r} v_p(|r-j|) = v_p(k!) is required.
+    - If p^e <= M_r, then e + sum_{j!=r} min(v_p(|r-j|), e) <= v_p(k!) is required.
+(C) Since k < p^{e_p+1} where e_p = floor(log_p k), Kummer's no-carry condition p !| C(n, k)
+    depends ONLY on n mod p^{e_p+1}.
+
+CLAIM 2 (Explicit d = 1 witnesses — recompute from scratch with code if you have it):
+- (k = 161, n = 4850318488529659520035327155022817, smooth = n - 80)
+- (k = 162, n = 4850318488529659520035327155022818, smooth = n - 81)
+- (k = 190, n = 6617519208464295037527782616318420102084094, smooth = n - 94)
+- (k = 190, n = 6617519208464295037527782616318420102084095, smooth = n - 95)
+
+CLAIM 3 (Heuristic — ATTACK THIS HARD):
+For the central offset r = floor(k/2), consider sampling m | L_k by picking each v_p(m) independently
+and uniformly from the exponents allowed by (B+).
+For a prime p in (k/(m+1), k/m] (with p > sqrt(k), so e_p = 1 and k = m*p + a, x = p/k):
+- When m = 2t + 1 is ODD: #{j != r : p | (r-j)} = 2t, so e = 1 satisfies 1 + 2t = m = v_p(k!).
+  Moreover r mod p >= k mod p, and the upper-digit no-carry fraction for u*p + r (gcd(u,p)=1)
+  is (p - m)/(p - 1) -> 1. Hence the expected local weight (summed over e in {0, 1}) approaches
+  (m + 1 - 1/x) + 1 = m + 2 - 1/x.
+- When m = 2t is EVEN: r mod p < k mod p (for a > 0), so e = 1 fails the units-digit Kummer check,
+  leaving expected local weight m + 1 - 1/x.
+Summing log(weight) over all primes <= k using PNT yields:
+  E_mid(k) ~ exp((C_mid + o(1)) * k / log k)
+where
+  C_mid = sum_{m odd >= 1}  int_{1/(m+1)}^{1/m} log(m + 2 - 1/x) dx
+        + sum_{m even >= 2} int_{1/(m+1)}^{1/m} log(m + 1 - 1/x) dx
+        ≈ +0.04367 > 0.
+
+Questions for your refutation attempt:
+1. Is there ANY flaw in Claim 1(A), 1(B+), or 1(C)?
+2. For Claim 3, is the integral C_mid actually +0.04367 (recompute it!)?
+3. Is there a hidden bias or dependence across primes (especially small primes p <= sqrt(k),
+   e >= 2, the distribution of m mod p^{e_p+1}, or conditioning on d(n,k) = 1 vs d(n,k) >= 2)
+   that makes the true asymptotic count decay instead of grow?
+4. Does the odd-m resonance really survive for |r - k/2| = O(1), or even |r - k/2| = o(k)?
+   And is there a simpler reason why C_mid > 0 might STILL fail to imply Part (i) is true?
+5. Are you aware of any published paper (up to Dec 2026) already proving/refuting Claim 3 or
+   reporting the k = 161, 162, 190 solutions?
