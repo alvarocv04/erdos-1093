@@ -3,6 +3,10 @@
 Computational, formal, and heuristic partial results for **[Erdős Problem #1093](https://www.erdosproblems.com/1093)** (*good* binomial coefficients and their deficiency $d(n, k)$), extending the published tables of Erdős–Lacampagne–Selfridge (1993, $k \le 101$) and BitterLemma (`github.com/bitterlemma/erdos-1093`, 17 Aug 2026, $k \le 160$) to a **complete, contiguous exhaustive classification for all $2 \le k \le 200$ and all $n \ge 2k$**.
 
 > **Not claimed:** Neither headline infinitary question of Erdős #1093 is settled here. Part (i) (*infinitely many $d = 1$?*) and Part (ii) (*finitely many $d > 1$?*) both remain open.
+>
+> **Prior publication note:** Our 185-pair table for $2 \le k \le 200$ (including the four entries at $k = 161, 162, 190$) is **identical** to the table previously published by [`janjarosz05/0kwas`](https://github.com/janjarosz05/0kwas) on 29 November 2026. It is therefore an **independent reproduction**, not a new discovery.
+>
+> Public review on Erdős Problem a Day: [`https://erdosproblemaday.com/submission/ca2etj`](https://erdosproblemaday.com/submission/ca2etj) (verdict: **`PARTIAL`** — correct independent reproduction, not a new result).
 
 ---
 
@@ -15,7 +19,7 @@ Computational, formal, and heuristic partial results for **[Erdős Problem #1093
      - **Barreto ($n \le 10^5, n \ge 2k$):** 58 ($d=1$), 8 ($d=2$), 6 ($d=3$), 1 ($d=4$), 1 ($d=9$) = **74**.
      - **BitterLemma ($k \le 160$):** 181 entries with $n \ge 2k$ (+ $(7,4)$ = **182**), including all 6 entries in $102 \le k \le 160$ digit-for-digit.
    - **Zero** good binomial coefficients with $d \ge 2$ exist for $43 \le k \le 200$.
-   - **Four new entries** in $161 \le k \le 200$ (all $d = 1$; note the two pairs share $m$, and both $k = 190$ entries exceed `u128`):
+   - **Four entries** in $161 \le k \le 200$ (all $d = 1$; note the two pairs share $m$, and both $k = 190$ entries exceed `u128`; independently reproduces [`janjarosz05/0kwas`](https://github.com/janjarosz05/0kwas), published 29 Nov 2026):
 
 | $k$ | $n$ | digits | $r = n - m$ | $r/k$ | Lean 4 (`Erdos1093Proof.lean`) |
 |---:|---|---:|---:|---:|---|
@@ -83,4 +87,4 @@ lean Erdos1093Proof.lean
 
 ## Attribution
 
-Prepared with AI assistance (Google Antigravity — Gemini Neon High for planning, execution, and read-only adversarial subagent audit; Gemini Helium High for initial scoping). Primary mathematical sources: ELS (1988, 1993), Kevin Barreto (forum comment, 16 Dec 2025), BitterLemma (`github.com/bitterlemma/erdos-1093`, 17 Aug 2026), and Google DeepMind's `formal-conjectures`. All reported results should be reviewed and owned by the human submitter before posting.
+Prepared with AI assistance (Google Antigravity — Gemini Neon High for planning, execution, and read-only adversarial subagent audit; Gemini Helium High for initial scoping). Primary mathematical sources: ELS (1988, 1993), Kevin Barreto (forum comment, 16 Dec 2025), BitterLemma (`github.com/bitterlemma/erdos-1093`, 17 Aug 2026), [`janjarosz05/0kwas`](https://github.com/janjarosz05/0kwas) (29 Nov 2026, prior publication of the $k \le 200$ table), and Google DeepMind's `formal-conjectures`. All reported results should be reviewed and owned by the human submitter before posting.
